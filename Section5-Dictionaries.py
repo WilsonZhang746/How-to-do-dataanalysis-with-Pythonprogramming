@@ -631,9 +631,37 @@ breakfast_counter | lunch_counter
 
 
 
+### Order by Key with OrderedDict()
+#order of keys in a dictionary is not predictable: 
+#you might add keys a, b, and c in that
+#order, but keys() might return c, a, b.
+quotes = {
+    'Moe': 'A wise guy, huh?',
+    'Larry': 'Ow!',
+    'Curly': 'Nyuk nyuk!',
+    }
+for stooge in quotes:
+    print(stooge)
 
 
 
+from collections import OrderedDict
+quotes = OrderedDict([
+    ('Moe', 'A wise guy, huh?'),
+    ('Larry', 'Ow!'),
+    ('Curly', 'Nyuk nyuk!'),
+    ])
+
+for stooge in quotes:
+    print(stooge)
 
 
+#move_to_end(key, last=True): Moves an existing key to 
+#either end of the dictionary.
 
+d = OrderedDict.fromkeys('abcde')
+d
+d.move_to_end('b')            # Move 'b' to the very end
+d.move_to_end('e', last=False) # Move 'e' to the very beginning
+d
+d["e"] = 1

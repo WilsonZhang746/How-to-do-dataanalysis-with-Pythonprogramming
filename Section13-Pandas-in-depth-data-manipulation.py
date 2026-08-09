@@ -237,7 +237,11 @@ longframe = pd.DataFrame({ 'color':['white','white','white',
 longframe
 
 
-wideframe = longframe.pivot('color','item')
+#wideframe = longframe.pivot('color','item')
+
+wideframe = longframe.pivot(index='color',columns='item',values='value')
+
+
 wideframe
 
 

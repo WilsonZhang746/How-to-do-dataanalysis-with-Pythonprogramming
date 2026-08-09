@@ -941,6 +941,91 @@ for item in itertools.accumulate([1, 2, 3, 4], multiply):
 
 
 
+### Print Nicely with pprint()
+
+#The standard print() function dumps everything onto a 
+#single line, which is hard to read for complex data. 
+#The pprint (pretty print) module automatically formats 
+#and indents complex data structures like dictionaries
+# and lists across multiple lines.
+
+from pprint import pprint
+from collections import OrderedDict
+
+#example 1
+quotes = OrderedDict([('Moe', 'A wise guy, huh?'),('Larry', 'Ow!'),('Curly', 'Nyuk nyuk!'),])
+print(quotes)
+pprint(quotes)
+
+#example 2
+data = {
+    "user": "developer_alpha",
+    "status": "active",
+    "metadata": {
+        "id": 4092,
+        "tags": ["python", "api", "backend"],
+        "permissions": {"read": True, "write": False, "execute": False}
+    }
+}
+
+print("--- Standard print() output ---")
+print(data)
+
+print("\n--- Pretty-printed pprint() output ---")
+pprint(data)
+
+
+
+
+
+
+### Unicode
+
+#In the following example, we’ll write a test function 
+#that takes a Python Unicode character, looks up its name, 
+# and looks up the character again from the name (it should
+# match the original character):
+import unicodedata    
+    
+def unicode_test(value):
+    import unicodedata
+    name = unicodedata.name(value)
+    value2 = unicodedata.lookup(name)
+    print('value="%s", name="%s", value2="%s"' % (value, name, value2))
+
+
+# Let’s try some characters, beginning with a plain ASCII letter:
+unicode_test('A')
+
+#ASCII punctuation:
+unicode_test('$')
+
+#A Unicode currency character:
+unicode_test('\u00a2')
+
+
+#Another Unicode currency character:
+unicode_test('\u20ac')
+
+#How can we specify that final é character in place = 'café' ?
+#you see that the name E WITH ACUTE, LATIN SMALL LETTER 
+# has the value 00E9.
+
+#Let’s check with the name() and lookup() functions
+#First give the code to get the name:
+    
+unicodedata.name('\u00e9')
+# 'LATIN SMALL LETTER E WITH ACUTE'
+
+
+unicodedata.lookup('LATIN SMALL LETTER E WITH ACUTE')
+
+#Now, we can specify the string café by code or by name:
+place = 'caf\u00e9'
+place
+
+place = 'caf\N{LATIN SMALL LETTER E WITH ACUTE}'
+place
 
 
 
@@ -949,3 +1034,287 @@ for item in itertools.accumulate([1, 2, 3, 4], multiply):
 
 
 
+
+
+### Encode and Decode with UTF-8 
+
+
+## 1. Encoding
+
+#Let’s assign the Unicode string '\u2603' to the name snowman:
+snowman = '\u2603'
+
+snowman
+
+len(snowman)
+
+#let’s encode this Unicode character to a seq
+
+ds = snowman.encode('utf-8')
+    
+len(ds)
+
+ds
+
+
+#You can use encodings other than UTF-8, but you’ll 
+#get errors if the Unicode string can’t
+#be handled by the encoding.
+
+ds = snowman.encode('ascii')
+
+
+#The encode() function takes a second argument to help you 
+#avoid encoding exceptions.
+
+
+#Use 'ignore' to throw away anything that won’t encode:
+snowman.encode('ascii', 'ignore')
+
+#Use 'replace' to substitute ? for unknown characters:
+snowman.encode('ascii', 'replace')
+
+#Use 'backslashreplace' to produce a Python Unicode 
+#character string, like unicodeescape:
+snowman.encode('ascii', 'backslashreplace')
+
+
+
+
+## 2. Decoding
+
+#Let’s create a Unicode string called place with the 
+#value 'café':
+    
+place = 'caf\u00e9'
+place
+
+type(place)
+
+#Encode it in UTF-8 format in a bytes variable called 
+#place_bytes:
+    
+place_bytes = place.encode('utf-8')
+place_bytes
+
+type(place_bytes)
+
+
+#Now, let’s decode that byte string back to
+#a Unicode string:
+    
+place2 = place_bytes.decode('utf-8')
+place2
+
+#This worked because we encoded to UTF-8 and decoded 
+#from UTF-8. 
+
+#What if we told it to decode from some other encoding?
+
+place3 = place_bytes.decode('ascii')
+
+place4 = place_bytes.decode('latin-1')
+place4
+
+place5 = place_bytes.decode('windows-1252')
+place5
+
+
+
+
+
+
+### Format string using Old style with %
+
+#%s string
+#%d decimal integer
+#%x hex integer
+#%o octal integer , #numbering by 8 
+#%f decimal float
+#%e exponential float
+#%g decimal or exponential float
+#%% a literal %   #a fixed value
+
+#passing an integer
+
+'%s' % 42
+
+'%d' % 42
+
+'%x' % 42
+
+'%o' % 42
+
+
+# passing A float:
+'%s' % 7.03
+
+'%f' % 7.03
+
+'%e' % 7.03
+
+'%g' % 7.03
+
+
+
+#Passing An integer and a literal %:
+'%d%%' % 100
+
+
+
+#Some string and integer concatenation:
+actor = 'Richard Gere'
+cat = 'Chester'
+weight = 28
+"My wife's favorite actor is %s" % actor
+
+"Our cat %s weighs %s pounds" % (cat, weight)
+
+
+
+#For variables, let’s define an integer, n; 
+#a float, f; and a string, s:
+n = 42
+f = 7.03
+s = 'string cheese'
+#Format them using default widths:
+'%d %f %s' % (n, f, s)
+
+
+
+#Set a minimum field width of 10 characters for each variable,
+# and align them to the right, filling unused spots on the 
+#left with spaces:
+'%10d %10f %10s' % (n, f, s)
+
+#Use the same field width, but align to the left:
+'%-10d %-10f %-10s' % (n, f, s)
+
+
+
+
+#This time, the same field width, but a maximum character 
+#width of 4, and aligned to the right. 
+#This setting truncates the string, and limits the float 
+#to 4 digits after the decimal point:
+'%10.4d %10.4f %10.4s' % (n, f, s)
+
+#The same song as before, but right-aligned
+'%.4d %.4f %.4s' % (n, f, s)
+
+#Finally, get the field widths from arguments rather than 
+#hard-coding them:
+    
+'%*.*d %*.*f %*.*s' % (10, 4, n, 10, 4, f, 10, 4, s)    
+    
+    
+    
+  
+    
+  
+    
+  
+    
+  
+ 
+
+### Formatting string with {} 
+
+#new style formatting is recommended if you’re using Python 3.
+n = 42
+f = 7.03
+s = 'string cheese'
+
+'{} {} {}'.format(n, f, s)
+
+#The value 0 referred to the first argument, f, whereas 1 
+#referred to the string s, and 2 referred to the last argument,
+# the integer n.
+
+'{2} {0} {1}'.format(f, s, n)
+
+
+#The arguments can be a dictionary or named arguments, 
+#and the specifiers can include their names:
+'{n} {f} {s}'.format(n=42, f=7.03, s='string cheese')
+
+d = {'n': 42, 'f': 7.03, 's': 'string cheese'}
+
+#In the following example, {0} is the entire dictionary, 
+#whereas {1} is the string 'other' that follows the dictionary:
+
+'{0[n]} {0[f]} {0[s]} {1}'.format(d, 'other')
+
+
+#allows a type specifier after the :
+'{0:d} {1:f} {2:s}'.format(n, f, s)
+
+#In this example, we’ll use the same values, but as named 
+#arguments:
+'{n:d} {f:f} {s:s}'.format(n=42, f=7.03, s='string cheese')
+
+#Minimum field width 10, right-aligned (default):
+'{0:10d} {1:10f} {2:10s}'.format(n, f, s)
+
+#the > characters make the right-alignment more explicit:
+'{0:>10d} {1:>10f} {2:>10s}'.format(n, f, s)
+
+
+#Minimum field width 10, left-aligned:
+'{0:<10d} {1:<10f} {2:<10s}'.format(n, f, s)
+
+
+#Minimum field width 10, centered:
+'{0:^10d} {1:^10f} {2:^10s}'.format(n, f, s)
+   
+#the precision value (after the decimal point
+#the number of digits after the decimal for floats, 
+#and the maximum number of characters for strings, 
+#but you can’t use it for integers:
+'{0:>10d} {1:>10.4f} {2:>10.4s}'.format(n, f, s)  
+
+
+
+
+
+
+
+
+
+### glob.glob
+
+import glob
+
+# Returns a list of filenames like ['data.txt', 'notes.txt']
+txt_files = glob.glob("*.txt")
+print(txt_files)
+
+# Searches for all .csv files across all subdirectories
+all_csv_files = glob.glob("data/**/*.csv", recursive=True)
+print(all_csv_files)
+
+# Matches file_1.jpg, file_2.jpg, but NOT file_10.jpg
+numbered_files = glob.glob("file_[0-9].jpg")
+
+# Matches log_A.txt or log_B.txt where only one character varies
+single_char_logs = glob.glob("log_?.txt")
+
+
+
+
+#setting working directory
+import os
+os.getcwd()    #gettinh current working directory
+work_path="g:\\master"
+os.chdir(work_path)
+
+import glob
+
+#find all the files starting with specific long id.
+mhd_path = glob.glob(
+    'data-unversioned/part2/luna/subset*/{}.mhd'.format('1.3.6.1.4.1.14519.5.2.1.6279.6001.105756658031515062000744821260')
+)
+
+mhd_path
+
+mhd_path[0]

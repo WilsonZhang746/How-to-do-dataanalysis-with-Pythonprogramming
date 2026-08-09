@@ -343,7 +343,7 @@ data = {'color' : ['blue', 'green', 'yellow', 'red', 'white'],
         'price' : [1.2, 1.0, 0.6, 0.9, 1.7]}
 frame = pd.DataFrame(data)
 
-frame.index.name = 'id'; 
+frame.index.name = 'id'
 frame.columns.name = 'item'
 frame
 
@@ -923,10 +923,215 @@ mframe.sort_index(level='colors')
 # ### Summary Statistic by Level
 
 
-mframe.sum(level='colors')
+#mframe.sum(level='colors')
+
+mframe.groupby(level='colors').sum()
 
 
-mframe.sum(level='id',axis=1)
+#mframe.sum(level='id',axis=1)
+
+mframe.groupby(level='id',axis=1).sum()
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Lecture 12. Accessing Rows and Columns of DataFrame
+import pandas as pd
+import numpy as np
+
+#create a DataFrame
+data = {'color' : ['blue', 'green', 'yellow', 'red', 'white'],
+        'object' : ['ball', 'pen', 'pencil', 'paper', 'mug'],
+        'price' : [1.2, 1.0, 0.6, 0.9, 1.7]}
+frame = pd.DataFrame(data)
+frame
+
+
+
+
+#to show info of DataFrame
+
+frame.columns
+
+
+frame.index
+
+
+frame.values
+
+#selecting columns
+frame['price']
+frame.loc[:, 'price']
+
+frame.price
+
+#to select elements using numeric or axis labels,using loc()
+#to select a single row, return as a Series
+a = frame.loc[2]
+a
+
+#to select 2 rows, to return as a DataFrame
+frame.loc[[2,4]]
+
+#to select specific rows, and columns, to return as a DataFrame
+frame.loc[[0,3], ['color','price']]
+
+#to select elements using integer indexing,using iloc()
+
+#to select a row
+frame.iloc[2]
+
+
+frame.iloc[[2,4]]
+
+frame.iloc[[0,3], [0,2]]
+
+
+frame.index= ['row1', 'row2','row3','row4','row5']
+
+frame.loc['row1']
+
+frame.iloc['row1']      #got error
+
+
+#to select rows using colon, return a dataframe
+
+#select 1 row
+frame[0:1]
+
+
+#to select 2 rows
+frame[1:3]
+
+
+# to select a single value
+
+frame['object'][3]
+
+
+
+
+#iterating after selecting
+
+for item in frame.loc[:, 'price']:
+    print(item)
+
+
+
+
+
+
+#assign new values to rows and columns
+
+frame.loc[0] = ['green', 'red', 9]
+
+
+#add a new row
+frame.loc[5] = ['green', 'red', 9]
+
+
+#change the column
+frame['price'] = [10, 20, 15, 12, 8, 7]
+
+
+
+#selecting by filtering
+
+#select all the rows where column of price larger than 8
+frame[frame['price'] > 8]
+
+
+#select the third row of the sub-DataFrame where column of price larger than 8
+frame[frame['price'] > 8].loc[2]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Lecture 13. Filtering DataFrame by column values
+import pandas as pd
+import numpy as np
+
+
+#Selecting rows of Pandas Dataframe based on particular 
+#column value using ‘>’, ‘=’, ‘=’, ‘<=’, ‘!=’ operator.
+
+#create a DataFrame
+data = {'color' : ['blue', 'green', 'yellow', 'red', 'white','green', 'yellow', 'red', ],
+        'object' : ['ball', 'pen', 'pencil', 'paper', 'mug', 'pencil', 'paper', 'mug'],
+        'price' : [1.2, 1.0, 0.6, 0.9, 1.7,1.4,0.9,1.8]}
+frame = pd.DataFrame(data)
+frame
+
+
+#Selecting rows of Pandas Dataframe based on particular 
+#column value using ‘>’, ‘=’, ‘=’, ‘<=’, ‘!=’ operator.
+
+#select all the rows where column of price larger than 8
+frame[frame['price'] > 0.8]
+
+
+#Selecting all the rows from the given Dataframe using loc[ ]. 
+frame.loc[frame['price'] > 0.8]
+
+
+#Selecting those rows of Pandas Dataframe whose column value 
+#is present in the list using isin() method of the dataframe.
+testcolor = ['green','blue']
+testframe = frame[frame['color'].isin(testcolor)]
+
+testframe 
+
+testframe = frame.loc[frame['color'].isin(testcolor)]
+
+testframe 
+
+
+
+#Selecting rows of  Pandas Dataframe based on multiple 
+#column conditions using ‘&’ operator. 
+
+#Selecting all the rows from the given Dataframe in which 
+#‘price’ is larger than 0.8 and ‘green’ is present in the 
+#options list using [ ].
+
+testcolor = ['green']
+
+green8frame = frame[(frame['price'] > 0.8) & (frame['color'].isin(testcolor))]
+
+green8frame
+
+
+green8frame = frame.loc[(frame['price'] > 0.8) & (frame['color'].isin(testcolor))]
+
+green8frame
 
