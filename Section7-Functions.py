@@ -1318,3 +1318,57 @@ mhd_path = glob.glob(
 mhd_path
 
 mhd_path[0]
+
+
+
+
+
+
+
+
+
+
+
+
+### Match with Regular Expressions
+import re
+
+#Here, 'You' is the pattern and 'Young Frankenstein' is 
+#the source—the string you want to check. match() checks 
+#whether the source begins with the pattern.
+
+result = re.match('You', 'Young Frankenstein')
+
+if result:
+    print(result.group())
+    
+result = re.match('You', 'Frankenstein Young')
+
+if result:
+    print(result.group())
+    
+#For more complex matches, you can compile your pattern
+# first to speed up the match later:
+    
+youpattern = re.compile('You')
+
+#Then, you can perform your match against the compiled pattern:
+    
+result = youpattern.match('Young Frankenstein')
+
+if result:
+    print(result.group())
+
+
+source = 'Young Frankenstein'
+
+m = re.match('.*Frank', source)
+
+
+# . means any single character.
+# * means any number of the preceding thing. Together,
+# .* mean any number of characters
+# Frank is the phrase that we wanted to match, somewhere.
+
+if m:
+    print((m.group()))
