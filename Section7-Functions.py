@@ -1372,3 +1372,79 @@ m = re.match('.*Frank', source)
 
 if m:
     print((m.group()))
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+###Using search(), findall() for string
+
+#You can use search() to find the pattern 'Frank' anywhere
+# in the source string 'Young Frankenstein', without the 
+#need for the .* wildcards:
+
+#First match with search()   
+
+import re    
+
+source = 'I love Python so'
+
+m = re.search('love', source)
+if m: # search returns an object
+    print(m.group())
+
+
+#All matches with findall()
+
+
+
+#The preceding examples looked for one match only.
+# But what if you want to know how many instances of 
+#the single-letter string 'o' are in the string?
+z = re.findall('o', source)
+z # findall returns a list
+
+print('Found', len(z), 'matches')
+
+#How about 'o' followed exactly any 1 character?
+z = re.findall('o.', source)
+z
+
+
+#he character after 'o' is optional with ?:
+    
+z = re.findall('o.?', source)
+z
+
+
+
+
+
+
+
+
+###Split and replace patterns using split() and sub()
+
+#split a string into a list by a pattern
+
+
+import re
+
+source = 'I love Python programming'
+
+p = re.split('n', source)
+p
+
+
+#Replace at matches with sub()
+
+r = re.sub('n', '?', source)
+r
+
